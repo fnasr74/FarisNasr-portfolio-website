@@ -1,0 +1,100 @@
+import { motion } from 'motion/react'
+import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { Link, Navigate, useParams } from 'react-router'
+
+import { bySlug, projects } from '../../data/site'
+import { Lines, Parallax, Reveal } from '../components/motion'
+
+const ease = [0.22, 1, 0.36, 1] as const
+
+export function Work() {
+  const { slug } = useParams()
+  const project = slug ? bySlug(slug) : undefined
+  if (!project) return <Navigate to="/" replace />
+  const index = projects.findIndex((p) => p.slug === project.slug)
+  const next = projects[(index + 1) % projects.length]
+
+  return (
+    <article className="mx-auto max-w-[1400px] px-5 pt-20 sm:px-8 sm:pt-32">
+      <Link to="/#work" className="inline-flex h-9 items-center gap-1.5 text-[14px] text-muted transition-colors hover:text-fg">
+        <ArrowLeft className="size-4" />
+        All work
+      </Link>
+
+      <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <Lines as="h1" className="font-display text-[clamp(40px,10vw,140px)]" lines={[project.title]} />
+        <Reveal delay={0.2} className="max-w-md text-pretty text-[17px] leading-relaxed text-muted lg:pb-4">
+          {project.summary}
+        </Reveal>
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.1, ease }}
+        className="mt-10 overflow-hidden rounded-image border border-line"
+        style={{ background: project.tint }}
+      >
+        <Parallax src={project.cover} alt={project.title} className="aspect-[16/10] sm:aspect-[16/9]" strength={5} />
+      </motion.div>
+
+      <div className="mt-12 grid gap-10 lg:grid-cols-[320px_1fr] lg:gap-24 sm:mt-16">
+        <Reveal>
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-8 text-[14px] lg:grid-cols-1">
+            {[
+              ['Context', project.client],
+              ['Year', project.year],
+              ['My part', project.role.join(', ')],
+              ['Built with', project.deliverables.join(', ')],
+            ].map(([label, value]) => (
+              <div key={label} className="border-t border-line pt-3">
+                <dt className="text-muted">{label}</dt>
+                <dd className="mt-1 text-fg">{value}</dd>
+              </div>
+            ))}
+            {project.link && (
+              <div className="border-t border-line pt-3">
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex h-11 items-center gap-2 rounded-control bg-fg px-5 text-[14px] font-medium text-bg transition-colors hover:bg-[#2b2925]"
+                >
+                  {project.linkLabel ?? 'See the repository'}
+                  <ArrowUpRight className="size-4" />
+                </a>
+              </div>
+            )}
+          </dl>
+        </Reveal>
+        <div className="max-w-2xl">
+          {project.body.map((paragraph, i) => (
+            <Reveal key={i} delay={i * 0.05}>
+              <p className={`text-pretty leading-relaxed text-fg/90 ${i === 0 ? 'font-display text-[28px] leading-[1.2] sm:text-[36px]' : 'mt-6 text-[17px] text-muted'}`}>{paragraph}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2 sm:gap-6">
+        {project.gallery.map((src, i) => (
+          <Reveal key={src} delay={i * 0.1}>
+            <div className="image-frame aspect-[4/3] rounded-image" style={{ background: project.tint }}>
+              <img src={src} alt="" loading="lazy" className="size-full object-cover" />
+            </div>
+          </Reveal>
+        ))}
+      </div>
+
+      <Link to={`/work/${next.slug}`} className="group mt-20 block border-t border-line pt-8 sm:mt-32 sm:pt-10">
+        <p className="text-eyebrow text-faint">Next project</p>
+        <div className="mt-3 flex items-end justify-between gap-6">
+          <h2 className="font-display text-[clamp(44px,8vw,120px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3">{next.title}</h2>
+          <span className="image-frame hidden aspect-[4/3] w-[260px] shrink-0 rounded-[20px] sm:block" style={{ background: next.tint }}>
+            <img src={next.cover} alt="" className="size-full rounded-image object-cover transition-transform duration-700 group-hover:scale-105" />
+          </span>
+        </div>
+      </Link>
+    </article>
+  )
+}

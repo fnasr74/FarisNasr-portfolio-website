@@ -126,6 +126,27 @@ export const projects: Project[] = [
     ],
     size: 'small',
   },
+  {
+    slug: 'astra-orbital',
+    title: 'ASTRA Orbital',
+    client: 'Self-initiated',
+    category: 'Python app',
+    year: '2026',
+    cover: '/images/astra.jpg',
+    gallery: ['/images/astra-1.jpg', '/images/astra-2.jpg'],
+    tint: '#e6e3ec',
+    summary:
+      'A NASA-style mission console for a simulated spacewalk: live suit and body data, an AI crew-health monitor, and a saved incident report for every event.',
+    role: ['Backend', 'Simulation model', 'Data store', 'Interface'],
+    deliverables: ['Python standard library', 'SQLite', 'JavaScript', 'three.js', 'scikit-learn'],
+    body: [
+      'ASTRA Orbital is a single-file Python app that runs a live mission console for an astronaut outside a space station. It shows a 3D astronaut, real-time suit and body data, and a monitor that warns the crew before a problem becomes dangerous.',
+      'The app simulates four mission events: a solar storm, a suit leak, a thermal spike and a nominal flight. It shows live telemetry for radiation dose, heart rate, suit pressure and skin temperature, and a crew-health monitor gives a health score and an alert risk for the next 30 seconds. Every reading is saved to SQLite, and each event writes an incident report.',
+      'The interface is a glass mission-control layout with a header bar, data cards and a control bar, and the 3D astronaut has camera views for the full suit, the helmet, the chest panel and the wrist ring. The app needs no database server and no build step: one command starts it and opens the browser.',
+      'It is the project where a backend, a data store, a simulation model, an AI feature and a designed interface had to work as one product, including the small parts: safe defaults, clear error states and a layout that fits a laptop screen.',
+    ],
+    size: 'small',
+  },
 ]
 
 export const bySlug = (slug: string) => projects.find((p) => p.slug === slug)

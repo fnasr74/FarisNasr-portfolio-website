@@ -82,6 +82,7 @@ export const projects: Project[] = [
     deliverables: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Checkout page', 'Design-system page'],
     link: 'https://dough-theory-website.vercel.app',
     linkLabel: 'Visit the live site',
+    repo: 'https://github.com/fnasr74/dough-theory-website',
     body: [
       'A restaurant site needs two things at once: appetite and order. Dough Theory was a concept build to practise both — a multi-page frontend for a donut shop, from the first screen to the checkout.',
       'I built it in Next.js with TypeScript and Tailwind CSS. Beside the customer pages there is a design-system page, which keeps buttons, type, spacing and colour in one place instead of scattered across files. Version control ran through Git from the first commit.',

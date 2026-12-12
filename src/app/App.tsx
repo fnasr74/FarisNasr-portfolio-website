@@ -1,12 +1,15 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
-import { About } from './pages/About'
 import { Home } from './pages/Home'
-import { Work } from './pages/Work'
+
+// The home page is the first screen, so it loads with the app. The other pages
+// are fetched when their route is opened.
+const Work = lazy(() => import('./pages/Work').then((m) => ({ default: m.Work })))
+const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })))
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -34,12 +37,14 @@ function Pages() {
         exit={{ opacity: 0, y: -8 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
-        <Routes location={location}>
-          <Route index element={<Home />} />
-          <Route path="work/:slug" element={<Work />} />
-          <Route path="about" element={<About />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes location={location}>
+            <Route index element={<Home />} />
+            <Route path="work/:slug" element={<Work />} />
+            <Route path="about" element={<About />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </motion.main>
     </AnimatePresence>
   )

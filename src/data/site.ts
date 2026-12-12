@@ -41,6 +41,7 @@ export interface Project {
   deliverables: string[]
   link?: string
   linkLabel?: string
+  repo?: string
   body: string[]
   size: 'large' | 'small'
 }
@@ -139,6 +140,9 @@ export const projects: Project[] = [
       'A NASA-style mission console for a simulated spacewalk: live suit and body data, an AI crew-health monitor, and a saved incident report for every event.',
     role: ['Backend', 'Simulation model', 'Data store', 'Interface'],
     deliverables: ['Python standard library', 'SQLite', 'JavaScript', 'three.js', 'scikit-learn'],
+    link: 'https://web-production-b2dbf973.up.railway.app',
+    linkLabel: 'Visit the live site',
+    repo: 'https://github.com/fnasr74/nasa-astra-orbital-eva-simulator',
     body: [
       'ASTRA Orbital is a single-file Python app that runs a live mission console for an astronaut outside a space station. It shows a 3D astronaut, real-time suit and body data, and a monitor that warns the crew before a problem becomes dangerous.',
       'The app simulates four mission events: a solar storm, a suit leak, a thermal spike and a nominal flight. It shows live telemetry for radiation dose, heart rate, suit pressure and skin temperature, and a crew-health monitor gives a health score and an alert risk for the next 30 seconds. Every reading is saved to SQLite, and each event writes an incident report.',

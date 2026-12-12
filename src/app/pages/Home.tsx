@@ -37,13 +37,13 @@ export function Home() {
           <h1 className="font-display text-[clamp(44px,11.5vw,160px)]">
             {site.name.split(' ').map((word, i) => (
               <span key={word} className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
-                <motion.span className="block" initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 1.1, delay: 0.25 + i * 0.12, ease }}>
+                <motion.span className="block" initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.85, delay: 0.1 + i * 0.09, ease }}>
                   {word}
                 </motion.span>
               </span>
             ))}
           </h1>
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.7, ease }} className="mt-10 grid gap-8 border-t border-fg/15 pt-6 sm:grid-cols-[1.3fr_1fr] sm:gap-16">
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.35, ease }} className="mt-10 grid gap-8 border-t border-fg/15 pt-6 sm:grid-cols-[1.3fr_1fr] sm:gap-16">
             <div className="max-w-lg">
               <p className="text-pretty text-[16px] leading-relaxed text-muted sm:text-[17px]">{site.intro}</p>
               <div className="mt-6 flex flex-wrap items-center gap-3">

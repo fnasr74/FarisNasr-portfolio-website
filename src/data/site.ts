@@ -35,7 +35,8 @@ export interface Project {
   category: string
   year: string
   cover: string
-  gallery: [string, string]
+  gallery: string[]
+  galleryAspect?: 'wide' | 'standard'
   tint: string
   summary: string
   role: string[]
@@ -160,8 +161,14 @@ export const projects: Project[] = [
     category: 'Website',
     year: '2026',
     cover: '/images/fitplus.jpg',
-    gallery: ['/images/fitplus-logo.jpg', '/images/fitplus-mark.jpg'],
-    tint: '#f3eeea',
+    gallery: [
+      '/images/fitplus-hero.jpg',
+      '/images/fitplus-problem.jpg',
+      '/images/fitplus-how.jpg',
+      '/images/fitplus-insights.jpg',
+    ],
+    galleryAspect: 'wide',
+    tint: '#f5f3ef',
     summary:
       'A one-page site for a wearable health tracker that measures heart rate, blood oxygen and skin temperature. Built in plain HTML, CSS and JavaScript, with hand-drawn SVG artwork.',
     role: ['Design', 'Frontend', 'Logo and SVG artwork', 'Deployment'],

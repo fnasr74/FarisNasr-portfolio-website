@@ -94,7 +94,7 @@ export function Work() {
       <div className="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2 sm:gap-6">
         {project.gallery.map((src, i) => (
           <Reveal key={src} delay={i * 0.1}>
-            <div className="image-frame aspect-[4/3] rounded-image" style={{ background: project.tint }}>
+            <div className={`image-frame rounded-image ${project.galleryAspect === 'wide' ? 'aspect-[16/10]' : 'aspect-[4/3]'}`} style={{ background: project.tint }}>
               <img src={src} alt="" loading="lazy" className="size-full object-cover" />
             </div>
           </Reveal>

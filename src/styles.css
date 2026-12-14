@@ -50,8 +50,8 @@
   --animate-drift-b: drift-b 26s ease-in-out infinite alternate;
   --animate-drift-c: drift-c 30s ease-in-out infinite alternate;
   @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
   }
   @keyframes drift-a {
     from { transform: translate3d(0, 0, 0) scale(1); }

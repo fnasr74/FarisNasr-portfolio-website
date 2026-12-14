@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Plus } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 
 import { education, projects, services, site } from '../../data/site'
@@ -10,7 +10,34 @@ import { cx } from '../lib/cx'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
+/* The skills strip moves at a fixed speed in pixels per second, so it stays
+   slow on every screen: the loop time follows the width of the text. */
+const MARQUEE_SPEED = 22 // pixels per second
+
+function useMarqueeDuration() {
+  const track = useRef<HTMLUListElement>(null)
+  const [duration, setDuration] = useState(70)
+
+  useEffect(() => {
+    const el = track.current
+    if (!el) return
+    const measure = () => {
+      const half = el.scrollWidth / 2
+      if (half > 0) setDuration(Math.max(30, half / MARQUEE_SPEED))
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    document.fonts?.ready.then(measure).catch(() => {})
+    return () => observer.disconnect()
+  }, [])
+
+  return { track, duration }
+}
+
 export function Home() {
+  const marquee = useMarqueeDuration()
+
   return (
     <>
       {/* Hero */}
@@ -87,9 +114,13 @@ export function Home() {
 
       {/* Capabilities strip */}
       <div className="overflow-hidden border-y border-line bg-surface py-4" aria-hidden>
-        <ul className="flex w-max animate-marquee items-center gap-7 whitespace-nowrap text-[11.5px] uppercase tracking-[0.18em] text-muted">
+        <ul
+          ref={marquee.track}
+          style={{ animationDuration: `${marquee.duration}s` }}
+          className="flex w-max animate-marquee transform-gpu items-center whitespace-nowrap text-[11.5px] uppercase tracking-[0.18em] text-muted will-change-transform"
+        >
           {[...site.marquee, ...site.marquee].map((item, i) => (
-            <li key={i} className="flex items-center gap-7">
+            <li key={i} className="flex items-center gap-7 pr-7">
               {item}
               <span className="size-1 rounded-full bg-warm/60" />
             </li>

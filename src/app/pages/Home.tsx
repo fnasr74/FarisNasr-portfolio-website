@@ -41,7 +41,7 @@ export function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative flex min-h-[100svh] flex-col overflow-hidden">
+      <section className="relative flex min-h-[100svh] flex-col overflow-hidden sm:min-h-[min(100svh,860px)]">
         <HeroField />
         <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 pb-8 pt-20 sm:px-8 sm:pb-12 sm:pt-28">
           <motion.div
@@ -59,7 +59,9 @@ export function Home() {
             </span>
           </motion.div>
 
-          <div className="flex-1" />
+          {/* The space above the name: at least 56px on a phone, never more
+              than 96px, and capped by the hero height on a tall desktop. */}
+          <div className="min-h-[clamp(56px,9svh,96px)] flex-1" />
 
           <h1 className="font-display text-[clamp(44px,11.5vw,160px)]">
             {site.name.split(' ').map((word, i) => (

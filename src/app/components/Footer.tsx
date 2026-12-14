@@ -11,6 +11,7 @@ export function Footer() {
     { label: 'Email', value: site.email, href: `mailto:${site.email}` },
     { label: 'Phone', value: site.phone, href: 'tel:+201015719391' },
     { label: 'GitHub', value: 'github.com/fnasr74', href: site.github },
+    { label: 'Instagram', value: '@farisnasr74', href: 'https://www.instagram.com/farisnasr74/' },
   ]
 
   return (

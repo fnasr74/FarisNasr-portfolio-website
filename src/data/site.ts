@@ -14,6 +14,7 @@ export const site = {
     'Computer science student in Egypt. I clean and standardise data in Python, build Java systems on relational databases, and write firmware for small devices. After an IT internship at Ezz Elarab, I am looking for work in software development, data integration or frontend.',
   socials: [
     { label: 'GitHub', href: 'https://github.com/fnasr74' },
+    { label: 'Instagram', href: 'https://www.instagram.com/farisnasr74/' },
     { label: 'Email', href: 'mailto:fnasr0001@gmail.com' },
     { label: 'Phone', href: 'tel:+201015719391' },
   ],

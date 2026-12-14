@@ -47,7 +47,7 @@ export function Home() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.15, ease }}
+            transition={{ duration: 0.5, delay: 0.05, ease }}
             className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-b border-line pb-4 text-[11.5px] uppercase tracking-[0.16em] text-muted"
           >
             <span className="inline-flex items-center gap-2">
@@ -64,13 +64,13 @@ export function Home() {
           <h1 className="font-display text-[clamp(44px,11.5vw,160px)]">
             {site.name.split(' ').map((word, i) => (
               <span key={word} className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
-                <motion.span className="block" initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.85, delay: 0.1 + i * 0.09, ease }}>
+                <motion.span className="block" initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.6, delay: 0.04 + i * 0.06, ease }}>
                   {word}
                 </motion.span>
               </span>
             ))}
           </h1>
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.35, ease }} className="mt-10 grid gap-8 border-t border-fg/15 pt-6 sm:grid-cols-[1.3fr_1fr] sm:gap-16">
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.16, ease }} className="mt-10 grid gap-8 border-t border-fg/15 pt-6 sm:grid-cols-[1.3fr_1fr] sm:gap-16">
             <div className="max-w-lg">
               <p className="text-pretty text-[16px] leading-relaxed text-muted sm:text-[17px]">{site.intro}</p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -150,7 +150,7 @@ export function Home() {
       <section className="mx-auto max-w-[1400px] px-5 pt-20 sm:px-8 sm:pt-32">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <Reveal>
-            <Parallax src="/images/desk.jpg" alt="Breadboard, Arduino and circuit sketches on a desk" className="aspect-[3/4] max-w-[460px] rounded-image" strength={6} />
+            <Parallax src="/images/desk.webp" alt="Breadboard, Arduino and circuit sketches on a desk" className="aspect-[3/4] max-w-[460px] rounded-image" strength={6} />
           </Reveal>
           <div className="flex flex-col justify-center">
             <p className="text-eyebrow text-faint">

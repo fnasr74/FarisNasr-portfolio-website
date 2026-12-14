@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { motion } from 'motion/react'
 import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 
@@ -29,24 +29,21 @@ function ScrollManager() {
 function Pages() {
   const location = useLocation()
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.main
-        key={location.pathname}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <Suspense fallback={null}>
-          <Routes location={location}>
-            <Route index element={<Home />} />
-            <Route path="work/:slug" element={<Work />} />
-            <Route path="about" element={<About />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
-      </motion.main>
-    </AnimatePresence>
+    <motion.main
+      key={location.pathname}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.2 }}
+    >
+      <Suspense fallback={null}>
+        <Routes location={location}>
+          <Route index element={<Home />} />
+          <Route path="work/:slug" element={<Work />} />
+          <Route path="about" element={<About />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+    </motion.main>
   )
 }
 

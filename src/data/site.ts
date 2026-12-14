@@ -153,6 +153,30 @@ export const projects: Project[] = [
     ],
     size: 'small',
   },
+  {
+    slug: 'fitplus',
+    title: 'FIT+',
+    client: 'Self-initiated',
+    category: 'Website',
+    year: '2026',
+    cover: '/images/fitplus.jpg',
+    gallery: ['/images/fitplus-logo.jpg', '/images/fitplus-mark.jpg'],
+    tint: '#f3eeea',
+    summary:
+      'A one-page site for a wearable health tracker that measures heart rate, blood oxygen and skin temperature. Built in plain HTML, CSS and JavaScript, with hand-drawn SVG artwork.',
+    role: ['Design', 'Frontend', 'Logo and SVG artwork', 'Deployment'],
+    deliverables: ['HTML, CSS and JavaScript', 'Hand-written SVG', 'Social preview cards', 'Vercel'],
+    link: 'https://fitplus-website-seven.vercel.app/',
+    linkLabel: 'Visit the live site',
+    repo: 'https://github.com/fnasr74/fitplus-website',
+    body: [
+      'FIT+ (Flexible Integrated Tracker) is a health monitor that you wear on the upper arm. It has no screen: it measures heart rate, blood oxygen and skin temperature, sends the readings to mobile and desktop apps, and uses machine learning to point out changes that do not match the normal range of the user.',
+      'I designed and built the one-page site that explains the device. It goes from the hero, with a hand-drawn SVG picture of the arm band and a small panel of live readings, through what it measures, the problem it solves, how it works in five steps and who it is for, to a dark machine-learning section and the contact links.',
+      'The stack is plain HTML, CSS and JavaScript: no framework and no build step. The device drawing is hand-written SVG, and CSS gradients and animation drive the reading rings and the scroll-in effect. Python with Pillow cut the logo files and made the link-preview picture. Git and GitHub hold the code, and Vercel deploys on every push.',
+      'The small parts took the most care: a skip link, real headings, focus states and alt text; motion that turns off when the reader asks for less; a menu that closes after a tap; and a custom preview picture for every shared link. The first shared link showed only the red cross of the logo, and WhatsApp kept the old picture. So I rebuilt the card from the full logo, gave it a new file name, and checked the live site: the new tags were there and the new picture loaded.',
+    ],
+    size: 'large',
+  },
 ]
 
 export const bySlug = (slug: string) => projects.find((p) => p.slug === slug)

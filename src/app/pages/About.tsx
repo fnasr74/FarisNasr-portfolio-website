@@ -1,9 +1,11 @@
+import { usePostHog } from '@posthog/react'
 import { ArrowUpRight } from 'lucide-react'
 
 import { certifications, education, experience, projects, site, softSkills } from '../../data/site'
 import { Lines, Parallax, Reveal } from '../components/motion'
 
 export function About() {
+  const posthog = usePostHog()
   return (
     <article className="mx-auto max-w-[1400px] px-5 pt-20 sm:px-8 sm:pt-32">
       <Lines as="h1" className="font-display text-balance text-[clamp(44px,7.5vw,112px)]" lines={['Data integration,', 'Java and', 'the web']} />
@@ -13,7 +15,7 @@ export function About() {
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
             {site.socials.map((s) => (
               <li key={s.label}>
-                <a href={s.href} className="link-draw inline-flex items-center gap-1 text-muted hover:text-fg">
+                <a href={s.href} onClick={() => posthog?.capture('contact_link_clicked', { channel: s.label.toLowerCase(), location: 'about_socials' })} className="link-draw inline-flex items-center gap-1 text-muted hover:text-fg">
                   {s.label}
                   <ArrowUpRight className="size-3.5" />
                 </a>
@@ -84,7 +86,7 @@ export function About() {
               {education.scholarship}. Languages: {education.languages}.
             </p>
             <p className="mt-2">{softSkills.join(' · ')}</p>
-            <a href={site.github} className="link-draw mt-4 inline-flex items-center gap-1 text-[15px] font-medium text-fg">
+            <a href={site.github} onClick={() => posthog?.capture('contact_link_clicked', { channel: 'github', location: 'about_footer' })} className="link-draw mt-4 inline-flex items-center gap-1 text-[15px] font-medium text-fg">
               Code on GitHub
               <ArrowUpRight className="size-4" />
             </a>

@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { usePostHog } from '@posthog/react'
 import { motion } from 'motion/react'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { Link, Navigate, useParams } from 'react-router'
@@ -8,8 +10,13 @@ import { Lines, Parallax, Reveal } from '../components/motion'
 const ease = [0.22, 1, 0.36, 1] as const
 
 export function Work() {
+  const posthog = usePostHog()
   const { slug } = useParams()
   const project = slug ? bySlug(slug) : undefined
+  const projectFound = Boolean(project)
+  useEffect(() => {
+    if (!projectFound) posthog?.logger.warn('unknown project slug requested, redirecting home', { route: '/work/:slug' })
+  }, [projectFound, posthog])
   if (!project) return <Navigate to="/" replace />
   const index = projects.findIndex((p) => p.slug === project.slug)
   const next = projects[(index + 1) % projects.length]
@@ -59,6 +66,7 @@ export function Work() {
                     href={project.link}
                     target="_blank"
                     rel="noopener"
+                    onClick={() => posthog?.capture('project_external_link_clicked', { project_slug: project.slug, link_type: 'live_site' })}
                     className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-control bg-fg px-5 text-[14px] font-medium text-bg transition-colors hover:bg-[#2b2925]"
                   >
                     {project.linkLabel ?? 'See the live site'}
@@ -70,6 +78,7 @@ export function Work() {
                     href={project.repo}
                     target="_blank"
                     rel="noopener"
+                    onClick={() => posthog?.capture('project_external_link_clicked', { project_slug: project.slug, link_type: 'repo' })}
                     className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-control border border-line-strong px-5 text-[14px] font-medium text-fg transition-colors hover:bg-surface-2"
                   >
                     <svg viewBox="0 0 16 16" aria-hidden className="size-4 fill-current">

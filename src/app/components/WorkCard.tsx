@@ -1,3 +1,4 @@
+import { usePostHog } from '@posthog/react'
 import { motion, useMotionValue, useSpring } from 'motion/react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router'
@@ -7,6 +8,7 @@ import { cx } from '../lib/cx'
 import { Parallax } from './motion'
 
 export function WorkCard({ project, index = 0 }: { project: Project; index?: number }) {
+  const posthog = usePostHog()
   const ref = useRef<HTMLAnchorElement>(null)
   const [hover, setHover] = useState(false)
   const x = useSpring(useMotionValue(0), { stiffness: 300, damping: 30 })
@@ -24,6 +26,7 @@ export function WorkCard({ project, index = 0 }: { project: Project; index?: num
         ref={ref}
         to={`/work/${project.slug}`}
         className="group relative block"
+        onClick={() => posthog?.capture('project_card_clicked', { project_slug: project.slug, project_title: project.title, position: index })}
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
         onMouseMove={(e) => {

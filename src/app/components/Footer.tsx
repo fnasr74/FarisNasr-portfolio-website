@@ -1,3 +1,4 @@
+import { usePostHog } from '@posthog/react'
 import { ArrowUpRight } from 'lucide-react'
 
 import { site } from '../../data/site'
@@ -6,6 +7,9 @@ import { useLocalTime } from './Nav'
 
 export function Footer() {
   const time = useLocalTime()
+  const posthog = usePostHog()
+  const trackContact = (channel: string, location: string) =>
+    posthog?.capture('contact_link_clicked', { channel: channel.toLowerCase(), location })
 
   const rows = [
     { label: 'Email', value: site.email, href: `mailto:${site.email}` },
@@ -22,7 +26,7 @@ export function Footer() {
             <Lines as="h2" className="font-display text-[clamp(48px,8vw,120px)]" lines={['Let’s build', <>something <span className="text-accent">real</span></>]} />
             <Reveal delay={0.2} className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
               <Magnetic>
-                <a href={`mailto:${site.email}`} className="inline-flex h-12 items-center gap-2 rounded-control bg-fg px-6 text-[15px] font-medium text-bg transition-colors hover:bg-[#2b2925]">
+                <a href={`mailto:${site.email}`} onClick={() => trackContact('email', 'footer_cta')} className="inline-flex h-12 items-center gap-2 rounded-control bg-fg px-6 text-[15px] font-medium text-bg transition-colors hover:bg-[#2b2925]">
                   {site.email}
                   <ArrowUpRight className="size-4" />
                 </a>
@@ -40,7 +44,7 @@ export function Footer() {
                 {rows.map((row) => (
                   <li key={row.label} className="flex items-baseline justify-between gap-4 py-2.5">
                     <span className="text-[12.5px] uppercase tracking-[0.12em] text-faint">{row.label}</span>
-                    <a href={row.href} className="link-draw flex min-h-11 items-center gap-1 text-[15px] text-fg">
+                    <a href={row.href} onClick={() => trackContact(row.label, 'footer_directory')} className="link-draw flex min-h-11 items-center gap-1 text-[15px] text-fg">
                       {row.value}
                       <ArrowUpRight className="size-3.5" />
                     </a>
@@ -56,7 +60,7 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {site.socials.map((s) => (
               <li key={s.label}>
-                <a href={s.href} className="link-draw inline-flex min-h-11 items-center text-muted transition-colors hover:text-fg">
+                <a href={s.href} onClick={() => trackContact(s.label, 'footer_socials')} className="link-draw inline-flex min-h-11 items-center text-muted transition-colors hover:text-fg">
                   {s.label}
                 </a>
               </li>

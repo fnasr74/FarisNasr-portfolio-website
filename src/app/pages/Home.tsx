@@ -1,3 +1,4 @@
+import { usePostHog } from '@posthog/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Plus } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
@@ -36,6 +37,7 @@ function useMarqueeDuration() {
 }
 
 export function Home() {
+  const posthog = usePostHog()
   const marquee = useMarqueeDuration()
 
   return (
@@ -80,6 +82,7 @@ export function Home() {
                   href={site.cv}
                   target="_blank"
                   rel="noopener"
+                  onClick={() => posthog?.capture('cv_link_clicked', { location: 'home_hero' })}
                   className="inline-flex h-11 items-center gap-2 rounded-control bg-fg px-5 text-[14px] font-medium text-bg transition-colors hover:bg-[#2b2925]"
                 >
                   View my CV
@@ -89,6 +92,7 @@ export function Home() {
                   href={site.github}
                   target="_blank"
                   rel="noopener"
+                  onClick={() => posthog?.capture('contact_link_clicked', { channel: 'github', location: 'home_hero' })}
                   className="inline-flex h-11 items-center gap-2 rounded-control border border-line-strong px-5 text-[14px] font-medium text-fg transition-colors hover:bg-surface-2"
                 >
                   <svg viewBox="0 0 16 16" aria-hidden className="size-4 fill-current">
@@ -231,6 +235,7 @@ function HeroField() {
 }
 
 function Services() {
+  const posthog = usePostHog()
   const [open, setOpen] = useState(0)
   return (
     <ul className="border-t border-line">
@@ -238,7 +243,10 @@ function Services() {
         const isOpen = open === i
         return (
           <li key={s.title} className="border-b border-line">
-            <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)} className="group flex w-full items-center gap-6 py-7 text-left">
+            <button type="button" aria-expanded={isOpen} onClick={() => {
+                setOpen(isOpen ? -1 : i)
+                posthog?.capture('service_toggled', { service: s.title, expanded: !isOpen })
+              }} className="group flex w-full items-center gap-6 py-7 text-left">
               <span className="w-10 shrink-0 text-[14px] tabular-nums text-faint">0{i + 1}</span>
               <span className={cx('font-display flex-1 text-[32px] transition-colors sm:text-[44px]', isOpen ? 'text-fg' : 'text-fg/60 group-hover:text-fg')}>{s.title}</span>
               <span className={cx('grid size-10 shrink-0 place-items-center rounded-[12px] border border-line-strong transition-colors duration-300', isOpen && 'border-fg bg-fg text-bg')}>

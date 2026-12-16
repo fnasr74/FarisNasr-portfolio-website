@@ -1,3 +1,4 @@
+import { usePostHog } from '@posthog/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -26,6 +27,7 @@ const links = [
 
 export function Nav() {
   const time = useLocalTime()
+  const posthog = usePostHog()
   const location = useLocation()
   const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
@@ -88,10 +90,10 @@ export function Nav() {
         <nav className="hidden items-center gap-6 sm:flex">
           {link('/#work', 'Work')}
           {link('/about', 'About')}
-          <a href={site.cv} target="_blank" rel="noopener" className="link-draw py-1 text-[14px] text-muted transition-colors hover:text-fg">
+          <a href={site.cv} target="_blank" rel="noopener" onClick={() => posthog?.capture('cv_link_clicked', { location: 'nav' })} className="link-draw py-1 text-[14px] text-muted transition-colors hover:text-fg">
             CV
           </a>
-          <a href={`mailto:${site.email}`} className="link-draw py-1 text-[14px] text-muted transition-colors hover:text-fg">
+          <a href={`mailto:${site.email}`} onClick={() => posthog?.capture('contact_link_clicked', { channel: 'email', location: 'nav' })} className="link-draw py-1 text-[14px] text-muted transition-colors hover:text-fg">
             Contact
           </a>
           <span className="hidden text-[12.5px] tabular-nums text-faint md:inline">
@@ -141,7 +143,10 @@ export function Nav() {
                     href={site.cv}
                     target="_blank"
                     rel="noopener"
-                    onClick={() => setOpen(false)}
+                    onClick={() => {
+                      posthog?.capture('cv_link_clicked', { location: 'nav_mobile' })
+                      setOpen(false)
+                    }}
                     className="flex items-center justify-between border-b border-line py-4 text-[17px]"
                   >
                     CV
@@ -151,7 +156,10 @@ export function Nav() {
                 <li>
                   <a
                     href={`mailto:${site.email}`}
-                    onClick={() => setOpen(false)}
+                    onClick={() => {
+                      posthog?.capture('contact_link_clicked', { channel: 'email', location: 'nav_mobile' })
+                      setOpen(false)
+                    }}
                     className="flex items-center justify-between border-b border-line py-4 text-[17px]"
                   >
                     Contact
@@ -161,6 +169,7 @@ export function Nav() {
               </ul>
               <a
                 href={`mailto:${site.email}`}
+                onClick={() => posthog?.capture('contact_link_clicked', { channel: 'email', location: 'nav_mobile_cta' })}
                 className="mt-5 flex h-12 items-center justify-center gap-2 rounded-control bg-fg px-4 text-[15px] font-medium text-bg active:bg-[#2b2925]"
               >
                 {site.email}
